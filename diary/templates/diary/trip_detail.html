@@ -1,0 +1,48 @@
+{% extends 'diary/base.html' %}
+{% block title %}{{ trip.title }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs">
+  <a href="{% url 'diary:trip_list' %}">Поездки</a> › <span>{{ trip.title }}</span>
+</nav>
+
+<section class="trip-hero reveal">
+  {% if trip.cover %}
+    <img src="{{ trip.cover.url }}" alt="{{ trip.title }}">
+  {% elif trip.photos.all %}
+    <img src="{{ trip.photos.all.0.image.url }}" alt="{{ trip.title }}">
+  {% else %}
+    <div class="trip-hero-placeholder">✈</div>
+  {% endif %}
+  <div class="trip-hero-text">
+    <h1>{{ trip.title }}</h1>
+    <span class="meta">📍 {{ trip.country.name }}</span>
+    <span class="meta">📅 {{ trip.start_date|date:"d.m.Y" }} — {{ trip.end_date|date:"d.m.Y" }} · {{ trip.duration_days }} дн.</span>
+  </div>
+</section>
+
+<article class="story reveal">
+  <h2 class="section-title">Рассказ о путешествии</h2>
+  <div class="story-text">
+    {{ trip.story|linebreaks }}
+  </div>
+</article>
+
+{% if trip.photos.all %}
+<section class="photos reveal">
+  <h2 class="section-title">Фотографии</h2>
+  <div class="photo-grid">
+    {% for photo in trip.photos.all %}
+    <figure class="photo-card">
+      <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:trip.title }}" loading="lazy">
+      {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="actions">
+  <a class="btn" href="{% url 'diary:trip_list' %}">← Ко всем поездкам</a>
+  <a class="btn btn-outline" href="{% url 'diary:map' %}">Карта путешествий</a>
+</div>
+{% endblock %}

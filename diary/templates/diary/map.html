@@ -1,0 +1,18 @@
+{% extends 'diary/base.html' %}
+{% block title %}Карта путешествий{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Карта путешествий</h1>
+  <p>Здесь когда-нибудь будет карта!</p>
+</section>
+
+<div class="map-placeholder reveal">
+  <div class="map-icon">🗺</div>
+  <h2>Здесь когда-нибудь будет карта!</h2>
+  <p class="muted">
+    Страница зарезервирована под интерактивную карту всех посещённых мест.
+    Пока можно вернуться к списку поездок и полистать дневник.
+  </p>
+  <a class="btn" href="{% url 'diary:trip_list' %}">← К поездкам</a>
+</div>
+{% endblock %}

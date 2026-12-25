@@ -1,0 +1,59 @@
+{% extends 'diary/base.html' %}
+{% block title %}Поездки{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Мои путешествия</h1>
+  <p>Онлайн-дневник поездок: названия, даты, страны и истории с фотографиями.</p>
+  <form method="get" class="filters">
+    <input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию, стране или тексту…">
+    <select name="country" onchange="this.form.submit()">
+      <option value="">Все страны</option>
+      {% for c in countries %}
+        <option value="{{ c.pk }}" {% if selected_country == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Найти</button>
+  </form>
+</section>
+
+{% if trips %}
+<div class="grid">
+  {% for trip in trips %}
+  <a href="{{ trip.get_absolute_url }}" class="card reveal" style="--i: {{ forloop.counter0 }}">
+    <div class="card-img">
+      {% if trip.cover %}
+        <img src="{{ trip.cover.url }}" alt="{{ trip.title }}" loading="lazy">
+      {% elif trip.photos.all %}
+        <img src="{{ trip.photos.all.0.image.url }}" alt="{{ trip.title }}" loading="lazy">
+      {% else %}
+        <div class="card-placeholder">✈</div>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <h2>{{ trip.title }}</h2>
+      <span class="meta">📍 {{ trip.country.name }}</span>
+      <span class="meta">📅 {{ trip.start_date|date:"d.m.Y" }} — {{ trip.end_date|date:"d.m.Y" }}</span>
+      <span class="meta muted">{{ trip.duration_days }} дн.</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+{% if is_paginated %}
+<nav class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">← Назад</a>
+  {% endif %}
+  <span>Страница {{ page_obj.number }} из {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Вперёд →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="empty">
+  <p>Поездок пока нет или ничего не найдено.</p>
+  <a class="btn" href="{% url 'diary:trip_list' %}">Сбросить фильтры</a>
+</div>
+{% endif %}
+{% endblock %}

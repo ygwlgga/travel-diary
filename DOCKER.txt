@@ -1,0 +1,26 @@
+Локальный запуск в Docker Desktop (Linux containers)
+Положи все 6 файлов рядом с manage.py и requirements.txt.
+В этой же папке открой терминал PowerShell.
+
+Запуск
+docker compose up --build -d
+
+Проверка
+docker compose ps
+docker compose logs --tail=50 web
+
+После запуска Django открой http://127.0.0.1:8000/
+
+Остановка и удаление контейнера
+docker compose down
+
+Повторный запуск
+docker compose up -d
+
+Папка проекта подключена к /app. База db.sqlite3 и папка media
+остаются на компьютере. При запуске применяются миграции.
+Если данные важны, перед первым запуском сохрани копию db.sqlite3.
+После правки Python-кода выполни docker compose restart web.
+После изменения requirements.txt повтори запуск с --build.
+Если порт занят, в compose.yaml замени 127.0.0.1:8000:8000
+на 127.0.0.1:8001:8000 и повтори запуск. Открой http://127.0.0.1:8001/

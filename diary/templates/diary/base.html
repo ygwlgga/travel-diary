@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Дневник{% endblock %} — Travel Diary</title>
+  <link rel="stylesheet" href="{% static 'diary/css/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'diary:trip_list' %}" class="logo">✈ Travel Diary</a>
+      <nav>
+        <a href="{% url 'diary:trip_list' %}">Поездки</a>
+        <a href="{% url 'diary:map' %}">Карта путешествий</a>
+        <a href="/admin/">Админка</a>
+        <a href="/reviews/">Отзывы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Дневник путешественника · вариант 20 · Django
+    </div>
+  </footer>
+
+  <script src="{% static 'diary/js/main.js' %}"></script>
+</body>
+</html>
